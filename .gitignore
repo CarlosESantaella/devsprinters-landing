@@ -1,0 +1,55 @@
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+assets/build/
+*.min.js.map
+*.min.css.map
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude / AI tools
+.claude/
+.playwright-mcp/
+
+# Screenshots y archivos de debug
+after-click.png
+after-fix.png
+deep-link-mobile.png
+final-confianza.png
+final-desktop.png
+final-perfect.png
+flow-from-gracias.png
+gracias-mobile-lines.png
+
+# Archivos temporales / preview
+schema-validation.html
+services-redesign.html
+solution-redesign.html
+solution-v2-preview.html
+layered-transition-demo.html
+wave-transition-demo.html
+
+# Cache
+*.cache
+.cache/

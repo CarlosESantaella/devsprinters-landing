@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sin Conexión - DevSprinters</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1d3645 0%, #2d4a5f 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .offline-container {
+      text-align: center;
+      max-width: 500px;
+    }
+
+    .offline-icon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 2rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .retry-button {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: #ed6e13;
+      color: white;
+      text-decoration: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .retry-button:hover {
+      background: #ff8533;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(237, 110, 19, 0.3);
+    }
+
+    .logo {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffe001;
+    }
+  </style>
+</head>
+<body>
+  <div class="offline-container">
+    <div class="logo">DevSprinters</div>
+    <div class="offline-icon">📡</div>
+    <h1>Sin Conexión a Internet</h1>
+    <p>
+      Parece que no tienes conexión a internet. Por favor, verifica tu conexión y vuelve a intentarlo.
+    </p>
+    <button class="retry-button" onclick="window.location.reload()">
+      Intentar de Nuevo
+    </button>
+  </div>
+</body>
+</html>

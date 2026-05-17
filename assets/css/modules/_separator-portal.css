@@ -1,0 +1,455 @@
+/* ================================================= */
+/* SEPARATOR PORTAL - Premium Transition */
+/* Futuristic mesh gradients with 3D depth */
+/* ================================================= */
+
+.separator-portal {
+  position: relative;
+  height: clamp(180px, 25vw, 280px);
+  width: 100%;
+  overflow: hidden;
+  background: #fafbfc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== GRADIENT MESH BACKGROUND ===== */
+.portal-mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.7;
+}
+
+.mesh-layer {
+  position: absolute;
+  inset: -50%;
+  border-radius: 40%;
+  filter: blur(60px);
+  mix-blend-mode: multiply;
+  animation: meshFloat 20s ease-in-out infinite;
+}
+
+.mesh-layer-1 {
+  background: radial-gradient(
+    ellipse 80% 60% at 30% 40%,
+    rgba(29, 54, 69, 0.15) 0%,
+    rgba(161, 198, 212, 0.12) 35%,
+    transparent 70%
+  );
+  animation-delay: 0s;
+  animation-duration: 25s;
+}
+
+.mesh-layer-2 {
+  background: radial-gradient(
+    ellipse 70% 80% at 70% 50%,
+    rgba(237, 110, 19, 0.18) 0%,
+    rgba(255, 224, 1, 0.12) 40%,
+    transparent 75%
+  );
+  animation-delay: -8s;
+  animation-duration: 30s;
+}
+
+.mesh-layer-3 {
+  background: radial-gradient(
+    circle at 50% 60%,
+    rgba(161, 198, 212, 0.2) 0%,
+    rgba(29, 54, 69, 0.08) 45%,
+    transparent 80%
+  );
+  animation-delay: -16s;
+  animation-duration: 35s;
+}
+
+@keyframes meshFloat {
+  0%, 100% {
+    transform: translate(0%, 0%) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translate(15%, -10%) rotate(120deg) scale(1.1);
+  }
+  66% {
+    transform: translate(-10%, 15%) rotate(240deg) scale(0.95);
+  }
+}
+
+/* ===== FLOATING GEOMETRIC ELEMENTS ===== */
+.portal-geometry {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.geo-element {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(40px, 6vw, 80px);
+  height: clamp(40px, 6vw, 80px);
+  opacity: 0;
+  animation: geoFloat 8s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.geo-hexagon {
+  background: linear-gradient(135deg,
+    rgba(29, 54, 69, 0.15),
+    rgba(161, 198, 212, 0.08)
+  );
+  clip-path: polygon(30% 0%, 70% 0%, 100% 50%, 70% 100%, 30% 100%, 0% 50%);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(29, 54, 69, 0.2);
+}
+
+.geo-circle {
+  background: linear-gradient(135deg,
+    rgba(237, 110, 19, 0.12),
+    rgba(255, 224, 1, 0.08)
+  );
+  border-radius: 50%;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(237, 110, 19, 0.25);
+}
+
+.geo-triangle {
+  background: linear-gradient(135deg,
+    rgba(161, 198, 212, 0.15),
+    rgba(29, 54, 69, 0.08)
+  );
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(161, 198, 212, 0.25);
+}
+
+.geo-square {
+  background: linear-gradient(135deg,
+    rgba(255, 224, 1, 0.12),
+    rgba(237, 110, 19, 0.08)
+  );
+  border-radius: 12%;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 224, 1, 0.25);
+  transform: rotate(45deg);
+}
+
+.geo-pentagon {
+  background: linear-gradient(135deg,
+    rgba(29, 54, 69, 0.12),
+    rgba(161, 198, 212, 0.08)
+  );
+  clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(29, 54, 69, 0.2);
+}
+
+@keyframes geoFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) rotate(0deg) scale(0.8);
+  }
+  15% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-30px) rotate(180deg) scale(1.1);
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) rotate(360deg) scale(0.8);
+  }
+}
+
+/* ===== PARTICLE CANVAS ===== */
+.portal-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* ===== CENTRAL ENERGY CORE ===== */
+.portal-core {
+  position: relative;
+  z-index: 10;
+  width: clamp(120px, 15vw, 180px);
+  height: clamp(120px, 15vw, 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 8px 32px rgba(237, 110, 19, 0.25));
+}
+
+/* Core Rings - Orbital Animation */
+.core-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(237, 110, 19, 0.4);
+  border-right-color: rgba(255, 224, 1, 0.3);
+  animation: coreRotate 6s linear infinite;
+}
+
+.core-ring-1 {
+  inset: 0;
+  border-width: 2.5px;
+  animation-duration: 8s;
+}
+
+.core-ring-2 {
+  inset: 15%;
+  border-width: 2px;
+  border-top-color: rgba(161, 198, 212, 0.5);
+  border-right-color: rgba(29, 54, 69, 0.3);
+  animation-duration: 12s;
+  animation-direction: reverse;
+}
+
+.core-ring-3 {
+  inset: 30%;
+  border-width: 1.5px;
+  border-top-color: rgba(255, 224, 1, 0.6);
+  border-right-color: rgba(237, 110, 19, 0.4);
+  animation-duration: 10s;
+}
+
+@keyframes coreRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Core Glow - Pulsing Energy */
+.core-glow {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 1, 0.4) 0%,
+    rgba(237, 110, 19, 0.25) 40%,
+    rgba(161, 198, 212, 0.15) 70%,
+    transparent 100%
+  );
+  animation: corePulse 3s ease-in-out infinite;
+  filter: blur(20px);
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+/* Core Symbol - Central Icon */
+.core-symbol {
+  position: relative;
+  z-index: 15;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85)),
+    linear-gradient(135deg, rgba(237, 110, 19, 0.1), rgba(161, 198, 212, 0.1));
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-radius: 50%;
+  border: 2px solid rgba(237, 110, 19, 0.3);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.8),
+    0 8px 32px rgba(29, 54, 69, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.core-symbol:hover {
+  transform: scale(1.15) rotate(90deg);
+  border-color: rgba(237, 110, 19, 0.5);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.9),
+    0 12px 48px rgba(237, 110, 19, 0.3),
+    0 0 60px rgba(255, 224, 1, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.core-symbol svg {
+  stroke: #ed6e13;
+  filter: drop-shadow(0 2px 6px rgba(237, 110, 19, 0.3));
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.core-symbol:hover svg {
+  stroke: #ff8533;
+  filter: drop-shadow(0 4px 12px rgba(237, 110, 19, 0.5));
+}
+
+/* ===== FLOWING WAVE TRANSITION ===== */
+.portal-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 5;
+}
+
+.wave-path {
+  animation: waveFlow 15s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes waveFlow {
+  0%, 100% {
+    d: path("M0,40 C240,60 480,20 720,40 C960,60 1200,20 1440,40 L1440,120 L0,120 Z");
+  }
+  33% {
+    d: path("M0,20 C240,40 480,60 720,20 C960,40 1200,60 1440,20 L1440,120 L0,120 Z");
+  }
+  66% {
+    d: path("M0,60 C240,20 480,40 720,60 C960,20 1200,40 1440,60 L1440,120 L0,120 Z");
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+  .separator-portal {
+    height: clamp(150px, 20vw, 220px);
+  }
+
+  .portal-core {
+    width: clamp(100px, 12vw, 140px);
+    height: clamp(100px, 12vw, 140px);
+  }
+
+  .core-symbol {
+    width: 50px;
+    height: 50px;
+  }
+
+  .core-symbol svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .geo-element {
+    width: clamp(35px, 5vw, 60px);
+    height: clamp(35px, 5vw, 60px);
+  }
+}
+
+@media (max-width: 768px) {
+  .separator-portal {
+    height: clamp(120px, 18vw, 180px);
+  }
+
+  .portal-core {
+    width: 90px;
+    height: 90px;
+  }
+
+  .core-symbol {
+    width: 44px;
+    height: 44px;
+  }
+
+  .core-symbol svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mesh-layer {
+    filter: blur(40px);
+  }
+
+  .portal-wave {
+    height: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .separator-portal {
+    height: 140px;
+  }
+
+  .portal-core {
+    width: 70px;
+    height: 70px;
+  }
+
+  .core-symbol {
+    width: 38px;
+    height: 38px;
+  }
+
+  .core-symbol svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .geo-element {
+    width: 30px;
+    height: 30px;
+  }
+
+  .core-ring {
+    border-width: 1.5px;
+  }
+
+  .portal-wave {
+    height: 60px;
+  }
+}
+
+/* MOBILE PERFORMANCE: Disable portal animations */
+@media (max-width: 768px) {
+  .mesh-layer,
+  .geo-element,
+  .core-ring,
+  .core-glow,
+  .wave-path {
+    animation: none !important;
+  }
+
+  .mesh-layer,
+  .geo-element {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ===== ACCESSIBILITY: Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .mesh-layer,
+  .geo-element,
+  .core-ring,
+  .core-glow,
+  .wave-path {
+    animation: none !important;
+  }
+
+  .core-symbol:hover {
+    transform: scale(1.05);
+  }
+
+  .mesh-layer {
+    opacity: 0.5;
+  }
+
+  .geo-element {
+    opacity: 0.3;
+  }
+}

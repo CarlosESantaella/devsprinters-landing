@@ -1,0 +1,1013 @@
+/* ============================================
+   SOLUTION SECTION V2 - Layered Precision (ENHANCED)
+   ============================================
+
+   Design Strategy - MEJORAS IMPLEMENTADAS:
+
+   1. SHAPE DECORATIVO TRANSFORMADO:
+      - Opacity aumentada de 0.03 → 0.18 (visible)
+      - Blend mode: soft-light (integración orgánica)
+      - Gradiente overlay azul-naranja superpuesto
+      - Parallax scroll effect
+
+   2. ATMÓSFERA & PROFUNDIDAD:
+      - Gradiente radial de fondo (hot spot central)
+      - Light beams sutiles (rayos diagonales)
+      - Sombras estratificadas (4 niveles)
+      - Glow effects en hover
+
+   3. GRADIENTES ENRIQUECIDOS:
+      - Hero card: gradiente diagonal de fondo
+      - Feature cards: gradientes que cambian en hover
+      - Líneas de acento: gradientes animados
+      - Buttons: gradientes más vibrantes
+
+   4. MICROINTERACCIONES PREMIUM:
+      - Glow effect en cards (box-shadow blur)
+      - Scale + glow en iconos
+      - Gradient shift en badges
+      - Smooth parallax
+
+   Layout Structure:
+   Desktop: Hero card (left, 60%) + 4 feature cards grid (right, 40%)
+   Tablet: 2-column adaptive
+   Mobile: Full stack vertical
+   ============================================ */
+
+.solution-section-v2 {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+  position: relative;
+  padding: clamp(6rem, 12vw, 10rem) 0 clamp(7rem, 14vw, 12rem);
+  overflow: hidden;
+}
+
+/* ============================================
+   BOLD MOUNTAINS BACKGROUND - Full Impact
+   ============================================ */
+
+.solution-mountains-bold {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mountains-bg-bold {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 400;
+  object-fit: cover;
+  object-position: center;
+  /* BOLD: Alta opacidad para presencia fuerte */
+  opacity: 0.85;
+  /* Colorear las montañas con tonos corporativos */
+  filter:
+    saturate(0%) brightness(1.3) contrast(1.4) hue-rotate(190deg);
+  mix-blend-mode: screen;
+  animation: mountains-bold-breathe 30s ease-in-out infinite;
+}
+
+@keyframes mountains-bold-breathe {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translate3d(0, 0, 0) scale3d(1.05, 1.05, 1);
+    opacity: 0.9;
+  }
+}
+
+/* Dual Gradient Overlays para atmósfera dramática */
+.mountains-overlay-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* Gradiente radial desde el centro */
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 40%,
+      rgba(29, 54, 69, 0.3) 0%,
+      rgba(29, 54, 69, 0.6) 40%,
+      rgba(13, 26, 35, 0.85) 100%);
+}
+
+.mountains-overlay-color {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  /* Overlay de colores corporativos */
+  background: linear-gradient(135deg,
+      rgba(237, 110, 19, 0.12) 0%,
+      rgba(255, 224, 1, 0.08) 25%,
+      transparent 50%,
+      rgba(161, 198, 212, 0.1) 75%,
+      rgba(29, 54, 69, 0.15) 100%);
+  mix-blend-mode: overlay;
+}
+
+/* Decorative SVG Elements */
+.solution-decoration-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  z-index: 3;
+  background: linear-gradient(180deg,
+      rgba(13, 26, 35, 0.4) 0%,
+      transparent 100%);
+  pointer-events: none;
+}
+
+.solution-decoration-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  z-index: 3;
+  background: linear-gradient(0deg,
+      rgba(13, 26, 35, 0.4) 0%,
+      transparent 100%);
+  pointer-events: none;
+}
+
+/* ============================================
+   SECTION HEADER - Maximum Contrast
+   ============================================ */
+
+.solution-section-v2 .section-title {
+  color: #ffffff;
+  /* Blanco puro para máximo contraste sobre fondo oscuro */
+  font-weight: 700;
+  /* Sombra sutil para profundidad sin interferir */
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  position: relative;
+  z-index: 10;
+}
+
+.solution-section-v2 .section-description {
+  color: rgba(255, 255, 255, 0.95);
+  /* Mayor opacidad para mejor legibilidad */
+  position: relative;
+  z-index: 10;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.solution-section-v2 .section-badge {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.solution-section-v2 .section-badge svg {
+  stroke: #ffe001;
+}
+
+/* ============================================
+   BENTO GRID LAYOUT
+   ============================================ */
+
+.solution-bento-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2rem);
+  margin-top: clamp(3rem, 6vw, 4rem);
+  z-index: 2;
+}
+
+/* Desktop: Asymmetric bento layout */
+@media (min-width: 1024px) {
+  .solution-bento-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+}
+
+/* ============================================
+   DECORATIVE BACKGROUND SHAPE - TRANSFORMADO
+   ============================================ */
+
+.solution-background-shape {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  max-width: 1400px;
+  height: 120%;
+
+  /* MEJORA CRÍTICA: Opacity aumentada de 0.03 a 0.18 */
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 1;
+
+  /* MEJORA: Blend mode para integración orgánica */
+  mix-blend-mode: soft-light;
+
+  /* MEJORA: Animación parallax más sutil y profesional */
+  animation: shape-parallax 20s ease-in-out infinite;
+}
+
+/* MEJORA: Gradiente overlay sobre el shape para control tonal */
+.solution-background-shape::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 45% 50%,
+      rgba(237, 110, 19, 0.12) 0%,
+      rgba(161, 198, 212, 0.15) 40%,
+      transparent 70%);
+  mix-blend-mode: multiply;
+}
+
+.solution-background-shape .shape-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  /* MEJORA: Blur reducido de 2px a 1px para más definición */
+  filter: blur(1px) saturate(1.2);
+}
+
+@keyframes shape-parallax {
+
+  0%,
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale3d(1, 1, 1) rotate(0deg);
+  }
+
+  33% {
+    transform: translate3d(-48%, -52%, 0) scale3d(1.03, 1.03, 1) rotate(1deg);
+  }
+
+  66% {
+    transform: translate3d(-52%, -48%, 0) scale3d(0.98, 0.98, 1) rotate(-1deg);
+  }
+}
+
+/* ============================================
+   HERO FEATURE CARD (Left, dominant) - MEJORADO
+   ============================================ */
+
+.solution-hero-card {
+  position: relative;
+  padding: clamp(2.5rem, 5vw, 3.5rem);
+  z-index: 10;
+
+  /* Glassmorphism Premium: Vidrio esmerilado con fondo semi-opaco */
+  background:
+    linear-gradient(135deg,
+      rgba(29, 54, 69, 0.75) 0%,
+      rgba(29, 54, 69, 0.65) 50%,
+      rgba(45, 74, 95, 0.7) 100%);
+
+  /* Blur reducido (80→18) — visualmente similar sobre fondo claro,
+     ~20× más barato. Crítico para scroll fluido en Firefox. */
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+
+  /* Border sutil pero visible */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  /* Sombras suaves y realistas */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 24px 48px rgba(0, 0, 0, 0.2);
+
+  transition:
+    transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    border-color 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+  contain: paint;
+}
+
+.solution-hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  overflow: hidden;
+}
+
+.solution-hero-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 5px;
+  background: linear-gradient(90deg,
+      #ed6e13 0%,
+      #ffe001 50%,
+      #ed6e13 100%);
+  box-shadow: 0 0 20px rgba(237, 110, 19, 0.6);
+  will-change: transform;
+  animation: gradient-slide 3s linear infinite;
+}
+
+@keyframes gradient-slide {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.solution-hero-card:hover {
+  transform: translateY(-6px);
+
+  /* Sombras suaves con glow sutil */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+    0 12px 32px rgba(0, 0, 0, 0.35),
+    0 32px 64px rgba(0, 0, 0, 0.25),
+    0 0 60px rgba(237, 110, 19, 0.15);
+
+  border-color: rgba(255, 224, 1, 0.3);
+
+  /* Fondo ligeramente más opaco en hover para mejor legibilidad */
+  background:
+    linear-gradient(135deg,
+      rgba(29, 54, 69, 0.8) 0%,
+      rgba(29, 54, 69, 0.7) 50%,
+      rgba(45, 74, 95, 0.75) 100%);
+}
+
+/* Hero Card Header */
+.hero-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+
+.hero-icon-wrapper {
+  width: clamp(3.5rem, 6vw, 5rem);
+  height: clamp(3.5rem, 6vw, 5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Gradiente vibrante sobre fondo oscuro */
+  background: linear-gradient(135deg,
+      rgba(237, 110, 19, 0.3) 0%,
+      rgba(255, 224, 1, 0.3) 100%);
+
+  border-radius: 1.25rem;
+  border: 2px solid rgba(255, 224, 1, 0.4);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Glow permanente */
+  box-shadow:
+    0 8px 24px rgba(237, 110, 19, 0.3),
+    0 0 40px rgba(237, 110, 19, 0.2),
+    0 2px 8px rgba(255, 224, 1, 0.3) inset;
+}
+
+.solution-hero-card:hover .hero-icon-wrapper {
+  transform: scale(1.1) rotate(-5deg);
+
+  /* Glow intenso en hover */
+  background: linear-gradient(135deg,
+      rgba(237, 110, 19, 0.4) 0%,
+      rgba(255, 224, 1, 0.4) 100%);
+
+  box-shadow:
+    0 12px 32px rgba(237, 110, 19, 0.4),
+    0 0 60px rgba(237, 110, 19, 0.4),
+    0 0 80px rgba(255, 224, 1, 0.3),
+    0 2px 8px rgba(255, 224, 1, 0.4) inset;
+
+  border-color: rgba(255, 224, 1, 0.6);
+}
+
+.hero-icon {
+  width: 100%;
+  height: 100%;
+  color: #ffe001;
+  padding: 0.5rem;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+}
+
+.hero-card-badge {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+
+  /* Gradiente vibrante */
+  background: linear-gradient(90deg,
+      rgba(237, 110, 19, 0.3),
+      rgba(255, 224, 1, 0.3),
+      rgba(237, 110, 19, 0.3));
+  background-size: 200% 100%;
+
+  padding: 0.6rem 1.25rem;
+  border-radius: 2rem;
+  border: 2px solid rgba(255, 224, 1, 0.3);
+
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 16px rgba(237, 110, 19, 0.3);
+}
+
+.solution-hero-card:hover .hero-card-badge {
+  background-position: -100% 0;
+  border-color: rgba(255, 224, 1, 0.5);
+  box-shadow: 0 8px 24px rgba(237, 110, 19, 0.4),
+    0 0 40px rgba(237, 110, 19, 0.3);
+}
+
+/* Hero Card Title */
+.hero-card-title {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  /* Blanco puro para máximo contraste */
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  letter-spacing: -0.02em;
+
+  /* Text shadow sutil para profundidad sin interferir legibilidad */
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Hero Card Description */
+.hero-card-description {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.95);
+  /* Mayor opacidad para mejor legibilidad */
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Hero Card Stats */
+.hero-card-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  margin-bottom: 1.5rem;
+}
+
+.stat-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-mini-number {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+
+  /* Gradiente brillante para tema oscuro */
+  background: linear-gradient(135deg, #ffe001 0%, #ff8533 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  line-height: 1;
+  letter-spacing: -0.02em;
+
+  filter: drop-shadow(0 2px 8px rgba(255, 224, 1, 0.4)) drop-shadow(0 0 20px rgba(237, 110, 19, 0.3));
+}
+
+.stat-mini-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 1);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  /* Blanco sólido + sombra para contraste sobre fondo oscuro */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.stat-divider-mini {
+  width: 2px;
+  height: 2.5rem;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 224, 1, 0.4) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  box-shadow: 0 0 10px rgba(255, 224, 1, 0.3);
+}
+
+/* Hero Card Accent Line */
+.hero-card-accent-line {
+  height: 3px;
+
+  /* MEJORA: Gradiente más rico y animado */
+  background: linear-gradient(90deg,
+      var(--secondary) 0%,
+      var(--accent) 50%,
+      transparent 100%);
+
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  box-shadow: 0 2px 8px rgba(237, 110, 19, 0.3);
+}
+
+.solution-hero-card:hover .hero-card-accent-line {
+  transform: scaleX(1);
+}
+
+/* ============================================
+   FEATURES GRID (Right, 4 cards 2x2) - MEJORADO
+   ============================================ */
+
+.solution-features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .solution-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Left column: hero card + support card stacked */
+.solution-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+/* Feature Card - Premium Glassmorphism */
+.solution-feature-card {
+  position: relative;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  z-index: 10;
+
+  /* Vidrio esmerilado con fondo semi-opaco */
+  background:
+    linear-gradient(135deg,
+      rgba(29, 54, 69, 0.7) 0%,
+      rgba(29, 54, 69, 0.6) 100%);
+
+  /* Blur reducido (60→16) por rendimiento de scroll */
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-radius: clamp(1.25rem, 2.5vw, 1.75rem);
+
+  /* Border sutil */
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  contain: paint;
+
+  /* Sombras suaves y realistas */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 8px 20px rgba(0, 0, 0, 0.25),
+    0 20px 40px rgba(0, 0, 0, 0.15);
+
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+}
+
+.solution-feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+
+  /* Gradiente animado vibrante */
+  background: linear-gradient(90deg,
+      #ed6e13 0%,
+      #ffe001 100%);
+
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 15px rgba(237, 110, 19, 0.5);
+}
+
+.solution-feature-card:hover {
+  transform: translateY(-8px);
+
+  /* Fondo más opaco en hover */
+  background:
+    linear-gradient(135deg,
+      rgba(29, 54, 69, 0.75) 0%,
+      rgba(29, 54, 69, 0.65) 100%);
+
+  border-color: rgba(255, 224, 1, 0.25);
+
+  /* Sombras suaves con glow sutil */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+    0 12px 28px rgba(0, 0, 0, 0.3),
+    0 28px 56px rgba(0, 0, 0, 0.2),
+    0 0 50px rgba(237, 110, 19, 0.12);
+}
+
+.solution-feature-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Feature Card Icon - BOLD */
+.feature-card-icon {
+  width: clamp(2.5rem, 4vw, 3rem);
+  height: clamp(2.5rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(1rem, 2vw, 1.25rem);
+  color: #ffe001;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Glow amarillo */
+  filter: drop-shadow(0 4px 12px rgba(255, 224, 1, 0.3)) drop-shadow(0 0 20px rgba(255, 224, 1, 0.2));
+}
+
+.feature-card-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.solution-feature-card:hover .feature-card-icon {
+  transform: scale(1.2) rotate(-8deg);
+  color: #ff8533;
+
+  /* Glow naranja intenso en hover */
+  filter:
+    drop-shadow(0 6px 16px rgba(237, 110, 19, 0.4)) drop-shadow(0 0 30px rgba(237, 110, 19, 0.4)) drop-shadow(0 0 40px rgba(255, 224, 1, 0.3));
+}
+
+/* Feature Card Title */
+.feature-card-title {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  margin-bottom: clamp(0.5rem, 1vw, 0.75rem);
+  letter-spacing: -0.01em;
+  /* Sombra sutil para profundidad */
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Feature Card Text */
+.feature-card-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: clamp(0.875rem, 1.75vw, 0.9375rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  /* Mayor opacidad para mejor legibilidad */
+  margin-bottom: clamp(1rem, 2vw, 1.25rem);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Feature Card Highlight - BOLD Badge */
+.feature-card-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+
+  /* Gradiente vibrante */
+  background: linear-gradient(90deg,
+      rgba(237, 110, 19, 0.3),
+      rgba(255, 224, 1, 0.3),
+      rgba(237, 110, 19, 0.3));
+  background-size: 200% 100%;
+
+  border-radius: 2rem;
+  border: 2px solid rgba(255, 224, 1, 0.3);
+  transition: all 0.3s ease;
+
+  box-shadow: 0 4px 16px rgba(237, 110, 19, 0.3),
+    0 0 30px rgba(237, 110, 19, 0.2);
+}
+
+.solution-feature-card:hover .feature-card-highlight {
+  background-position: -100% 0;
+
+  background: linear-gradient(90deg,
+      rgba(237, 110, 19, 0.4),
+      rgba(255, 224, 1, 0.4),
+      rgba(237, 110, 19, 0.4));
+
+  border-color: rgba(255, 224, 1, 0.5);
+  transform: translateX(6px);
+
+  box-shadow: 0 6px 20px rgba(237, 110, 19, 0.4),
+    0 0 40px rgba(237, 110, 19, 0.3);
+}
+
+.highlight-icon {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffe001;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-shadow: 0 0 10px rgba(255, 224, 1, 0.5);
+}
+
+.solution-feature-card:hover .highlight-icon {
+  transform: translateX(4px);
+}
+
+.highlight-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* ============================================
+   BOTTOM CTA CARD - MEJORADO
+   ============================================ */
+
+.solution-cta-wrapper {
+  margin-top: clamp(3rem, 6vw, 4rem);
+}
+
+.solution-cta-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(2.5rem, 5vw, 3.5rem);
+  z-index: 10;
+
+  /* Glassmorphism premium con fondo semi-opaco */
+  background: linear-gradient(135deg,
+      rgba(29, 54, 69, 0.7) 0%,
+      rgba(45, 74, 95, 0.65) 100%);
+
+  /* Blur reducido (60→16) por rendimiento de scroll */
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+
+  /* Border sutil con acento amarillo */
+  border: 1px solid rgba(255, 224, 1, 0.25);
+  text-align: center;
+
+  /* Sombras suaves y realistas */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+    0 8px 24px rgba(0, 0, 0, 0.25),
+    0 24px 48px rgba(0, 0, 0, 0.18),
+    0 0 60px rgba(237, 110, 19, 0.08);
+}
+
+@media (min-width: 768px) {
+  .solution-cta-card {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.cta-card-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-size: clamp(1.125rem, 2.25vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #ffffff;
+  max-width: 600px;
+  /* Sombra sutil para profundidad */
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.cta-card-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+
+  /* MEJORA: Gradiente más vibrante y animado */
+  background: linear-gradient(135deg,
+      var(--secondary) 0%,
+      #ff8533 50%,
+      var(--secondary) 100%);
+  background-size: 200% 100%;
+
+  color: var(--white);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 3rem;
+  border: none;
+
+  /* MEJORA: Sombras más dramáticas */
+  box-shadow:
+    0 1px 2px rgba(255, 255, 255, 0.4) inset,
+    0 2px 8px rgba(237, 110, 19, 0.15),
+    0 8px 24px rgba(237, 110, 19, 0.25),
+    0 16px 48px rgba(237, 110, 19, 0.15);
+
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+
+.cta-card-button:hover {
+  transform: translateY(-2px) scale(1.02);
+  background-position: -100% 0;
+
+  /* MEJORA: Glow intenso en hover */
+  box-shadow:
+    0 1px 2px rgba(255, 255, 255, 0.5) inset,
+    0 4px 12px rgba(237, 110, 19, 0.2),
+    0 12px 32px rgba(237, 110, 19, 0.3),
+    0 24px 64px rgba(237, 110, 19, 0.2),
+    0 0 40px rgba(237, 110, 19, 0.3);
+  /* Glow naranja */
+}
+
+.cta-card-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.cta-card-button svg {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cta-card-button:hover svg {
+  transform: translateX(4px);
+}
+
+/* ============================================
+   SCROLL-TRIGGERED ANIMATIONS
+   ============================================ */
+
+[data-animate="fade-up"] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+[data-animate="fade-up"].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered animation delays */
+[data-delay="100"].is-visible {
+  transition-delay: 0.1s;
+}
+
+[data-delay="200"].is-visible {
+  transition-delay: 0.2s;
+}
+
+[data-delay="300"].is-visible {
+  transition-delay: 0.3s;
+}
+
+[data-delay="400"].is-visible {
+  transition-delay: 0.4s;
+}
+
+[data-delay="500"].is-visible {
+  transition-delay: 0.5s;
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 1023px) {
+  .solution-bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .solution-hero-card {
+    order: 1;
+  }
+
+  .solution-features-grid {
+    order: 2;
+  }
+}
+
+@media (max-width: 639px) {
+  .solution-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card-stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .stat-divider-mini {
+    display: none;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY & PERFORMANCE
+   ============================================ */
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  .solution-hero-card,
+  .solution-feature-card,
+  .solution-background-shape,
+  .solution-section-v2::before,
+  [data-animate="fade-up"] {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .solution-hero-card:hover,
+  .solution-feature-card:hover {
+    transform: none !important;
+  }
+
+  .hero-card-accent-line,
+  .solution-feature-card::before {
+    transition: opacity 0.2s ease !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+
+  .solution-hero-card,
+  .solution-feature-card {
+    border-width: 2px;
+  }
+
+  .hero-card-badge,
+  .feature-card-highlight {
+    border-width: 2px;
+  }
+
+  .solution-background-shape {
+    opacity: 0.3;
+  }
+}
+
+/* Focus visible for keyboard navigation */
+.cta-card-button:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 4px;
+}
+
+/* ============================================
+   PERFORMANCE OPTIMIZATIONS
+   ============================================ */
+
+/* GPU acceleration for animations */
+.solution-hero-card:hover,
+.solution-feature-card:hover,
+.solution-hero-card:hover .hero-icon-wrapper,
+.solution-feature-card:hover .feature-card-icon {
+  will-change: transform;
+}
+
+/* Contenido posicionado para mejor rendering */
+/* REMOVED: contain property was clipping shadows
+.solution-section-v2,
+.solution-bento-grid {
+  contain: layout style paint;
+}
+*/

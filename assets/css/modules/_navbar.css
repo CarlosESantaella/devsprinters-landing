@@ -1,0 +1,350 @@
+/* ================================================= */
+/* NAVBAR - Navegación Premium con Glassmorphism */
+/* ================================================= */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-fixed);
+  transition: background-color var(--transition-slow), box-shadow var(--transition-slow);
+  will-change: transform;
+  transform: translateZ(0);
+  /* Solo layout, NO paint: paint recortaría el menú móvil absoluto que
+     sobresale del .header (top: 100%). */
+  contain: layout;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container-xl);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-6);
+  min-height: 60px;
+  background: transparent;
+  transition:
+    background-color var(--transition-slow),
+    backdrop-filter var(--transition-slow),
+    -webkit-backdrop-filter var(--transition-slow),
+    border-radius var(--transition-slow),
+    padding var(--transition-slow),
+    width var(--transition-slow),
+    box-shadow var(--transition-slow);
+  border-radius: 0;
+}
+
+/* Navbar Scrolled State - Glassmorphism con blur optimizado.
+   Combinación de: isolation+contain para limitar el repaint a la propia
+   navbar, blur moderado (20px) y capa GPU vía translateZ ya promovida en
+   .header. Resultado: blur visible sin invalidar la picture-cache global. */
+.header.is-scrolled .navbar {
+  background: rgba(29, 54, 69, 0.62);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-radius: var(--radius-3xl);
+  box-shadow: var(--shadow-glass);
+  margin: var(--space-3) auto;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+  width: 80%;
+  max-width: calc(var(--container-xl) - var(--space-8));
+  isolation: isolate;
+  contain: paint;
+}
+
+/* Brand */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.navbar-brand a {
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.navbar-brand img {
+  height: 32px;
+  width: auto;
+  transition: opacity var(--transition-fast);
+  display: block;
+}
+
+.navbar-brand a:hover img {
+  opacity: 0.8;
+}
+
+/* Navigation Menu Desktop */
+.navbar-desktop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* Menu Mobile - Oculto por defecto en desktop */
+.navbar-menu {
+  display: none;
+}
+
+.navbar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.navbar-item {
+  position: relative;
+  padding: var(--space-2) var(--space-4);
+  color: var(--text-inverse);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  transition: color var(--transition-fast);
+}
+
+.navbar-item::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--secondary), var(--accent));
+  transition: transform var(--transition-base);
+}
+
+.navbar-item:hover {
+  color: var(--accent);
+}
+
+.navbar-item:hover::after,
+.navbar-item.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* CTA Button */
+.navbar-cta {
+  margin-left: var(--space-2);
+}
+
+.btn-navbar {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-3) var(--space-6);
+  background: linear-gradient(135deg, var(--secondary) 0%, #ff9f4d 100%);
+  color: var(--text-inverse);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 16px rgba(237, 110, 19, 0.3);
+  transition: all var(--transition-base);
+}
+
+.btn-navbar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(237, 110, 19, 0.4);
+  color: var(--text-inverse);
+}
+
+/* Burger Menu (Mobile) - Professional Design */
+.navbar-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-2);
+  min-width: 44px;
+  min-height: 44px;
+  z-index: calc(var(--z-fixed) + 1);
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: var(--radius-lg);
+  transition: background-color var(--transition-base);
+}
+
+/* Hover effect - sutil glassmorphism */
+.navbar-burger:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-burger:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Burger lines - diseño premium */
+.navbar-burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-inverse);
+  border-radius: 3px;
+  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  transform-origin: center;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Efecto sutil de gradiente en las líneas */
+.navbar-burger span::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 224, 1, 0.3), transparent);
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.navbar-burger:hover span::before {
+  opacity: 1;
+}
+
+/* Animación profesional a X */
+.navbar-burger.is-active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+  background: var(--accent);
+}
+
+.navbar-burger.is-active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.navbar-burger.is-active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+  background: var(--accent);
+}
+
+/* Hover en estado activo */
+.navbar-burger.is-active:hover {
+  background: rgba(255, 224, 1, 0.1);
+}
+
+/* Mobile Menu */
+@media (max-width: 1024px) {
+
+  /* Ocultar menú desktop */
+  .navbar-desktop {
+    display: none;
+  }
+
+  /* Mostrar burger button */
+  .navbar-burger {
+    display: flex;
+  }
+
+  /* Menu Mobile - position:absolute relativo a .header (no requiere JS para
+     calcular el top, se reposiciona solo cuando cambia la altura del navbar
+     entre el estado normal y is-scrolled). Glassmorphism con blur. */
+  .navbar-menu {
+    display: block;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 5%;
+    right: 5%;
+    max-width: 400px;
+    margin: 0 auto;
+    background: rgba(29, 54, 69, 0.78);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    border-radius: var(--radius-3xl);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      visibility 0.28s;
+    z-index: var(--z-fixed);
+    pointer-events: none;
+    isolation: isolate;
+    contain: paint;
+  }
+
+  .navbar-menu.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .navbar-end {
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-4) 0;
+    width: 100%;
+  }
+
+  .navbar-item {
+    width: 100%;
+    text-align: center;
+    padding: var(--space-4) var(--space-6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .navbar-item:last-of-type {
+    border-bottom: none;
+  }
+
+  .navbar-item::after {
+    display: none;
+  }
+
+  .navbar-cta {
+    margin: var(--space-4) var(--space-4) 0;
+    width: calc(100% - var(--space-8));
+  }
+
+  .btn-navbar {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Navbar mobile: transparente por defecto, glassmorphism solo con scroll */
+  .navbar {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: var(--radius-3xl);
+    margin: var(--space-3) auto;
+    width: 90%;
+  }
+
+  .header.is-scrolled .navbar {
+    background: rgba(29, 54, 69, 0.62);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    box-shadow: var(--shadow-glass);
+    isolation: isolate;
+    contain: paint;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .navbar-brand img {
+    height: 28px;
+  }
+
+  /* Sin backdrop-filter en mobile (mejor para scroll en gama media-baja) */
+}

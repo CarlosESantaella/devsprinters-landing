@@ -1,0 +1,934 @@
+/* ========================================
+   DIVISORES PROFESIONALES - DevSprinters
+   Módulo: assets/css/modules/_divisores.css
+   ======================================== */
+
+/* ===========================================
+   DIVISOR: FLUID TECH WAVES (SVG Animado)
+   Transición Problema → Solución
+   Transición suave de fondo claro a oscuro
+   =========================================== */
+
+.fluid-tech-waves {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 20vw, 320px);
+  overflow: hidden;
+  margin: 0 0 -2px;
+  padding: 0;
+  display: block;
+
+  /* Gradiente de transición: Gris claro (problema) → Azul oscuro (solución) */
+  background: linear-gradient(180deg,
+      #f8f9fb 0%,
+      /* Color final de sección problema */
+      #f5f6f8 15%,
+      #e8eaed 30%,
+      rgba(161, 198, 212, 0.2) 50%,
+      rgba(29, 54, 69, 0.4) 70%,
+      rgba(29, 54, 69, 0.7) 85%,
+      rgba(13, 26, 35, 0.85) 100%
+      /* Color inicial de sección solución */
+    );
+}
+
+.fluid-tech-waves svg,
+.fluid-tech-waves .waves-svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: none;
+}
+
+/* Variante invertida: Bottom (después de sección solución) */
+.fluid-tech-waves-bottom {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 20vw, 320px);
+  overflow: hidden;
+  margin: -1px 0 0;
+  padding: 0;
+  display: block;
+
+  /* Gradiente invertido: Oscuro (solución) → Claro (servicios) */
+  background: linear-gradient(180deg,
+      rgba(13, 26, 35, 0.85) 0%,
+      /* Color final de sección solución (oscuro) */
+      rgba(29, 54, 69, 0.7) 15%,
+      rgba(29, 54, 69, 0.4) 30%,
+      rgba(161, 198, 212, 0.2) 50%,
+      #e8eaed 70%,
+      #f5f6f8 85%,
+      #fafbfc 100%
+      /* Color inicial de siguiente sección (claro) */
+    );
+}
+
+.fluid-tech-waves-bottom svg,
+.fluid-tech-waves-bottom .waves-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: scaleY(1);
+  border: none;
+}
+
+/* ===========================================
+   DIVISOR 1: FLUID TECH WAVES (ANTIGUO - DEPRECATED)
+   Entre Problema y Solución
+   =========================================== */
+
+.divider-fluid-waves {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.divider-fluid-waves svg {
+  position: absolute;
+  width: 110%;
+  height: 100%;
+  left: -5%;
+}
+
+/* Capas de ondas con animación parallax */
+.wave-layer-1 {
+  opacity: 1;
+  animation: waveFloat1 4s ease-in-out infinite;
+}
+
+.wave-layer-2 {
+  opacity: 0.7;
+  animation: waveFloat2 4s ease-in-out infinite;
+  width: 115%;
+  left: -7.5%;
+}
+
+.wave-layer-3 {
+  opacity: 0.5;
+  animation: waveFloat3 5s ease-in-out infinite;
+  width: 112%;
+  left: -6%;
+}
+
+@keyframes waveFloat1 {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(-20px);
+  }
+}
+
+@keyframes waveFloat2 {
+
+  0%,
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+
+  50% {
+    transform: translateX(15px) translateY(8px);
+  }
+}
+
+@keyframes waveFloat3 {
+
+  0%,
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-10px) translateY(5px);
+  }
+}
+
+/* VARIANTE: Divisor Fluid Waves Invertido (Bottom) */
+.divider-fluid-waves-bottom {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  margin: 0;
+  transform: rotate(180deg);
+}
+
+.divider-fluid-waves-bottom svg {
+  position: absolute;
+  width: 110%;
+  height: 100%;
+  left: -5%;
+}
+
+.divider-fluid-waves-bottom .wave-layer-2 {
+  width: 115%;
+  left: -7.5%;
+}
+
+.divider-fluid-waves-bottom .wave-layer-3 {
+  width: 112%;
+  left: -6%;
+}
+
+/* Las animaciones se heredan de las clases .wave-layer-1, .wave-layer-2, .wave-layer-3 */
+
+
+/* ===========================================
+   DIVISOR 2: GEOMETRIC CONSTELLATION
+   Entre Solución y Servicios
+   =========================================== */
+
+.divider-geometric {
+  position: relative;
+  height: 180px;
+  margin: 6rem 0;
+  overflow: hidden;
+}
+
+.geometric-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom,
+      rgba(29, 54, 69, 0.03) 0%,
+      rgba(161, 198, 212, 0.08) 50%,
+      rgba(29, 54, 69, 0.03) 100%);
+}
+
+/* Líneas de conexión */
+.connection-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+}
+
+.line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      var(--azul-cielo) 50%,
+      transparent 100%);
+  animation: lineFlow 4s ease-in-out infinite;
+}
+
+.line-1 {
+  top: 30%;
+  width: 35%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.line-2 {
+  top: 50%;
+  width: 45%;
+  left: 40%;
+  animation-delay: 1s;
+}
+
+.line-3 {
+  top: 70%;
+  width: 30%;
+  left: 20%;
+  animation-delay: 2s;
+}
+
+.line-4 {
+  top: 40%;
+  width: 25%;
+  right: 15%;
+  animation-delay: 1.5s;
+}
+
+@keyframes lineFlow {
+
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scaleX(1);
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: scaleX(1.1);
+  }
+}
+
+/* Hexágonos flotantes */
+.hex {
+  position: absolute;
+  width: 60px;
+  height: 35px;
+  background: linear-gradient(135deg, var(--azul-medio), var(--azul-oscuro));
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  opacity: 0.12;
+  animation: hexFloat 6s ease-in-out infinite;
+  box-shadow: 0 4px 20px rgba(29, 54, 69, 0.2);
+}
+
+.hex-1 {
+  top: 20%;
+  left: 15%;
+  animation-delay: 0s;
+  width: 50px;
+  height: 29px;
+}
+
+.hex-2 {
+  top: 60%;
+  left: 35%;
+  animation-delay: 2s;
+  width: 70px;
+  height: 40px;
+}
+
+.hex-3 {
+  top: 35%;
+  right: 20%;
+  animation-delay: 3s;
+  width: 55px;
+  height: 32px;
+}
+
+.hex-4 {
+  top: 75%;
+  right: 40%;
+  animation-delay: 1s;
+  width: 45px;
+  height: 26px;
+}
+
+@keyframes hexFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.1;
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+    opacity: 0.18;
+  }
+}
+
+/* Rectángulos con glow */
+.rect {
+  position: absolute;
+  background: linear-gradient(135deg, var(--naranja), var(--naranja-claro));
+  border-radius: 4px;
+  opacity: 0.15;
+  animation: rectGlow 5s ease-in-out infinite;
+  box-shadow: 0 0 30px rgba(237, 110, 19, 0.4);
+}
+
+.rect-1 {
+  top: 25%;
+  left: 45%;
+  width: 40px;
+  height: 8px;
+  animation-delay: 0.5s;
+}
+
+.rect-2 {
+  top: 55%;
+  left: 65%;
+  width: 50px;
+  height: 6px;
+  animation-delay: 1.5s;
+}
+
+.rect-3 {
+  top: 80%;
+  left: 25%;
+  width: 35px;
+  height: 10px;
+  animation-delay: 2.5s;
+}
+
+.rect-4 {
+  top: 15%;
+  right: 30%;
+  width: 45px;
+  height: 7px;
+  animation-delay: 1s;
+  transform: rotate(-15deg);
+}
+
+@keyframes rectGlow {
+
+  0%,
+  100% {
+    opacity: 0.12;
+    box-shadow: 0 0 20px rgba(237, 110, 19, 0.3);
+    transform: scale(1) rotate(0deg);
+  }
+
+  50% {
+    opacity: 0.22;
+    box-shadow: 0 0 40px rgba(237, 110, 19, 0.6);
+    transform: scale(1.1) rotate(2deg);
+  }
+}
+
+/* Círculos de acento */
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--amarillo), var(--naranja-claro));
+  opacity: 0.2;
+  animation: circleBreath 7s ease-in-out infinite;
+  box-shadow: 0 0 25px rgba(255, 224, 1, 0.5);
+}
+
+.circle-1 {
+  top: 10%;
+  left: 60%;
+  width: 20px;
+  height: 20px;
+  animation-delay: 0s;
+}
+
+.circle-2 {
+  top: 65%;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  animation-delay: 2s;
+}
+
+.circle-3 {
+  top: 40%;
+  right: 10%;
+  width: 18px;
+  height: 18px;
+  animation-delay: 4s;
+}
+
+.circle-4 {
+  top: 85%;
+  right: 35%;
+  width: 12px;
+  height: 12px;
+  animation-delay: 1s;
+}
+
+@keyframes circleBreath {
+
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(255, 224, 1, 0.4);
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: scale(1.3);
+    box-shadow: 0 0 35px rgba(255, 224, 1, 0.7);
+  }
+}
+
+/* Nodos conectores */
+.node {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--azul-cielo);
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: nodePulse 3s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(161, 198, 212, 0.6);
+}
+
+.node-1 {
+  top: 28%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.node-2 {
+  top: 48%;
+  left: 55%;
+  animation-delay: 0.5s;
+}
+
+.node-3 {
+  top: 68%;
+  left: 30%;
+  animation-delay: 1s;
+}
+
+.node-4 {
+  top: 38%;
+  right: 25%;
+  animation-delay: 1.5s;
+}
+
+.node-5 {
+  top: 78%;
+  right: 45%;
+  animation-delay: 0.8s;
+}
+
+@keyframes nodePulse {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+    box-shadow: 0 0 8px rgba(161, 198, 212, 0.5);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(1.5);
+    box-shadow: 0 0 15px rgba(161, 198, 212, 0.8);
+  }
+}
+
+/* Bordes gradientes superior e inferior */
+.divider-geometric::before,
+.divider-geometric::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+
+.divider-geometric::before {
+  top: 0;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      var(--azul-medio) 20%,
+      var(--naranja) 50%,
+      var(--azul-medio) 80%,
+      transparent 100%);
+  opacity: 0.3;
+}
+
+.divider-geometric::after {
+  bottom: 0;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      var(--azul-cielo) 30%,
+      var(--amarillo) 50%,
+      var(--azul-cielo) 70%,
+      transparent 100%);
+  opacity: 0.25;
+}
+
+
+/* ===========================================
+   DIVISOR 3: LAYERED HORIZON
+   Entre Servicios y Trust Section
+   =========================================== */
+
+.divider-layered {
+  position: relative;
+  height: clamp(200px, 18vw, 260px);
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+
+  /* Gradiente de transición suave: Gris claro Services → Gris claro Trust */
+  background: linear-gradient(180deg,
+      rgba(245, 245, 247, 0.95) 0%,
+      /* Final de Services */
+      rgba(245, 245, 247, 0.85) 15%,
+      rgba(248, 249, 250, 0.9) 40%,
+      rgba(250, 250, 252, 0.95) 65%,
+      #f8f9fa 85%,
+      /* Inicio de Trust */
+      #fcfcfd 100%);
+}
+
+/* Layer base con gradiente */
+.layer-base {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: white;
+}
+
+/* Layer 1 - Azul oscuro (fondo) */
+.layer-1 {
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  height: 140px;
+  background: linear-gradient(135deg,
+      rgba(29, 54, 69, 0.15) 0%,
+      rgba(45, 74, 95, 0.12) 100%);
+  backdrop-filter: blur(30px);
+  clip-path: polygon(0 45%,
+      15% 35%,
+      35% 40%,
+      50% 25%,
+      65% 30%,
+      80% 20%,
+      100% 35%,
+      100% 100%,
+      0 100%);
+  animation: layerFloat1 12s ease-in-out infinite;
+  box-shadow: 0 -10px 40px rgba(29, 54, 69, 0.1);
+}
+
+/* Layer 2 - Azul cielo (medio) */
+.layer-2 {
+  position: absolute;
+  bottom: 0;
+  left: -3%;
+  width: 106%;
+  height: 120px;
+  background: linear-gradient(135deg,
+      rgba(161, 198, 212, 0.25) 0%,
+      rgba(161, 198, 212, 0.18) 50%,
+      rgba(45, 74, 95, 0.15) 100%);
+  backdrop-filter: saturate(180%) blur(25px);
+  clip-path: polygon(0 55%,
+      20% 40%,
+      40% 50%,
+      55% 35%,
+      70% 45%,
+      85% 30%,
+      100% 45%,
+      100% 100%,
+      0 100%);
+  animation: layerFloat2 10s ease-in-out infinite;
+  box-shadow:
+    0 -15px 50px rgba(161, 198, 212, 0.15),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Layer 3 - Naranja (frente izquierdo) */
+.layer-3 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  height: 100px;
+  background: linear-gradient(135deg,
+      rgba(237, 110, 19, 0.22) 0%,
+      rgba(255, 133, 51, 0.18) 100%);
+  backdrop-filter: saturate(180%) blur(20px);
+  clip-path: polygon(0 60%,
+      25% 45%,
+      50% 55%,
+      75% 40%,
+      100% 70%,
+      100% 100%,
+      0 100%);
+  animation: layerFloat3 8s ease-in-out infinite;
+  box-shadow:
+    0 -10px 35px rgba(237, 110, 19, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  border-top: 1px solid rgba(255, 133, 51, 0.3);
+}
+
+/* Layer 4 - Amarillo (frente derecho) */
+.layer-4 {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 40%;
+  height: 90px;
+  background: linear-gradient(135deg,
+      rgba(255, 224, 1, 0.2) 0%,
+      rgba(255, 133, 51, 0.15) 100%);
+  backdrop-filter: saturate(180%) blur(20px);
+  clip-path: polygon(0 50%,
+      30% 35%,
+      60% 45%,
+      80% 30%,
+      100% 55%,
+      100% 100%,
+      0 100%);
+  animation: layerFloat4 9s ease-in-out infinite;
+  box-shadow:
+    0 -10px 35px rgba(255, 224, 1, 0.25),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  border-top: 1px solid rgba(255, 224, 1, 0.4);
+}
+
+/* Layer 5 - Acento central brillante */
+.layer-accent {
+  position: absolute;
+  bottom: 0;
+  left: 35%;
+  width: 30%;
+  height: 70px;
+  background: linear-gradient(135deg,
+      rgba(161, 198, 212, 0.3) 0%,
+      rgba(255, 224, 1, 0.25) 50%,
+      rgba(237, 110, 19, 0.2) 100%);
+  backdrop-filter: saturate(200%) blur(15px);
+  clip-path: polygon(0 65%,
+      35% 45%,
+      65% 50%,
+      100% 40%,
+      100% 100%,
+      0 100%);
+  animation: layerAccent 7s ease-in-out infinite;
+  box-shadow:
+    0 -15px 40px rgba(161, 198, 212, 0.3),
+    0 0 60px rgba(255, 224, 1, 0.2),
+    inset 0 1px 3px rgba(255, 255, 255, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Animaciones flotantes layers */
+@keyframes layerFloat1 {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+
+  50% {
+    transform: translateY(-8px) translateX(10px);
+  }
+}
+
+@keyframes layerFloat2 {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+
+  50% {
+    transform: translateY(-12px) translateX(-8px);
+  }
+}
+
+@keyframes layerFloat3 {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-10px) translateX(5px) scale(1.02);
+  }
+}
+
+@keyframes layerFloat4 {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-9px) translateX(-6px) scale(1.02);
+  }
+}
+
+@keyframes layerAccent {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: translateY(-15px) scale(1.05);
+    opacity: 1;
+  }
+}
+
+/* Partículas flotantes decorativas */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+  animation: particleFloat 5s ease-in-out infinite;
+}
+
+.particle-1 {
+  top: 15%;
+  left: 20%;
+  width: 6px;
+  height: 6px;
+  animation-delay: 0s;
+}
+
+.particle-2 {
+  top: 40%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  animation-delay: 1.5s;
+}
+
+.particle-3 {
+  top: 25%;
+  right: 30%;
+  width: 5px;
+  height: 5px;
+  animation-delay: 3s;
+}
+
+.particle-4 {
+  top: 55%;
+  left: 70%;
+  width: 4px;
+  height: 4px;
+  animation-delay: 2s;
+}
+
+@keyframes particleFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: translateY(-30px);
+    opacity: 0.7;
+  }
+}
+
+/* Línea decorativa superior */
+.divider-layered::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 3px;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      var(--azul-cielo) 10%,
+      var(--amarillo) 30%,
+      var(--naranja) 50%,
+      var(--amarillo) 70%,
+      var(--azul-cielo) 90%,
+      transparent 100%);
+  opacity: 0.4;
+  border-radius: 2px;
+  box-shadow: 0 0 20px rgba(255, 224, 1, 0.4);
+}
+
+
+/* ===========================================
+   RESPONSIVE
+   =========================================== */
+
+@media (max-width: 768px) {
+
+  /* Divisor - Fluid Tech Waves (SVG Animado) */
+  .fluid-tech-waves,
+  .fluid-tech-waves-bottom {
+    height: clamp(140px, 18vw, 200px);
+  }
+
+  /* Divisor 1 - Fluid Waves (Antiguo) */
+  .divider-fluid-waves,
+  .divider-fluid-waves-bottom {
+    height: 120px;
+    margin: 0;
+  }
+
+  /* Divisor 2 - Geometric */
+  .divider-geometric {
+    height: 120px;
+    margin: 4rem 0;
+  }
+
+  .hex {
+    width: 40px;
+    height: 23px;
+  }
+
+  .rect {
+    width: 30px !important;
+    height: 5px !important;
+  }
+
+  .circle {
+    width: 12px !important;
+    height: 12px !important;
+  }
+
+  /* Divisor 3 - Layered Horizon */
+  .divider-layered {
+    height: clamp(160px, 18vw, 200px);
+  }
+
+  .layer-1 {
+    height: 90px;
+  }
+
+  .layer-2 {
+    height: 75px;
+  }
+
+  .layer-3,
+  .layer-4 {
+    height: 60px;
+    width: 50%;
+  }
+
+  .layer-accent {
+    height: 50px;
+    width: 40%;
+  }
+}
+
+/* MOBILE PERFORMANCE: Disable all divider animations */
+@media (max-width: 768px) {
+  .fluid-tech-waves svg path,
+  .fluid-tech-waves-bottom svg path,
+  .wave-layer-1, .wave-layer-2, .wave-layer-3,
+  .hex, .rect, .circle, .node, .line,
+  .layer-1, .layer-2, .layer-3, .layer-4, .layer-accent,
+  .particle {
+    animation: none !important;
+  }
+
+  .divider-layered .particle {
+    display: none;
+  }
+}
+
+/* Optimización de performance - Reducir animaciones en dispositivos lentos */
+@media (prefers-reduced-motion: reduce) {
+
+  .fluid-tech-waves svg path,
+  .fluid-tech-waves-bottom svg path,
+  .wave-layer-1,
+  .wave-layer-2,
+  .wave-layer-3,
+  .hex,
+  .rect,
+  .circle,
+  .node,
+  .line,
+  .layer-1,
+  .layer-2,
+  .layer-3,
+  .layer-4,
+  .layer-accent,
+  .particle {
+    animation: none;
+  }
+}

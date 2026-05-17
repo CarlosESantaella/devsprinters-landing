@@ -1,0 +1,37 @@
+# Robots.txt - DevSprinters Landing
+# https://devsprinters.site/robots.txt
+
+# Permitir a todos los bots
+User-agent: *
+Allow: /
+
+# Crawl-delay para bots agresivos
+User-agent: *
+Crawl-delay: 1
+
+# Bloquear recursos no indexables
+Disallow: /assets/js/
+Disallow: /assets/css/
+Disallow: /assets/icons/
+Disallow: /includes/
+Disallow: /*.php$
+Disallow: /sw.js
+Disallow: /manifest.json
+
+# Permitir imágenes para Google Images
+User-agent: Googlebot-Image
+Allow: /assets/images/
+Allow: /assets/logos/
+
+# Sitemaps
+Sitemap: https://devsprinters.site/sitemap.xml
+Sitemap: https://devsprinters.site/sitemap-images.xml
+Sitemap: https://devsprinters.site/sitemap.php
+
+# Host (dominio preferido - sin www)
+Host: https://devsprinters.site
+
+# ================================================
+# SEO Optimizado para Sistemas Web Personalizados
+# Actualizado: 2026-02-14
+# ================================================

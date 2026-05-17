@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Página Principal con Imágenes -->
+  <url>
+    <loc>https://devsprinters.site/</loc>
+
+    <!-- Hero Background -->
+    <image:image>
+      <image:loc>https://devsprinters.site/assets/images/devsprinters-banner.webp</image:loc>
+      <image:title>Sistemas Web Personalizados Lima - DevSprinters</image:title>
+      <image:caption>Desarrollo de software a medida para empresas en Lima, Perú</image:caption>
+    </image:image>
+
+    <!-- Logo Principal -->
+    <image:image>
+      <image:loc>https://devsprinters.site/assets/logos/devsprinter_logo_bg_white.webp</image:loc>
+      <image:title>DevSprinters Logo - Agencia Desarrollo Web Lima</image:title>
+      <image:caption>Logo DevSprinters - Software personalizado desde 1994</image:caption>
+    </image:image>
+
+    <!-- Problema: Imagen Ilustrativa -->
+    <image:image>
+      <image:loc>https://devsprinters.site/assets/images/problems.webp</image:loc>
+      <image:title>Problemas de Software Genérico en Empresas</image:title>
+      <image:caption>Pain points comunes: Excel caótico, SaaS caro, vendor lock-in</image:caption>
+    </image:image>
+
+    <!-- Solución: Imagen Ilustrativa -->
+    <image:image>
+      <image:loc>https://devsprinters.site/assets/images/solutions.webp</image:loc>
+      <image:title>Sistemas Web Personalizados - Soluciones a Medida</image:title>
+      <image:caption>Software diseñado específicamente para tu proceso de negocio único</image:caption>
+    </image:image>
+
+    <!-- Servicio 1: ERP Personalizado -->
+    <image:image>
+      <image:loc>https://devsprinters.site/assets/images/crm_service.webp</image:loc>
+      <image:title>ERP Personalizado para Empresas Lima</image:title>
+      <image:caption>Sistema de gestión empresarial 100% adaptado a tu industria</image:caption>
+    </image:image>
+
+    <!-- Servicio 2: CRM a Medida -->
+    <image:image>
+      <image:loc>https://devsprinters.site/assets/images/corporate_web_service.webp</image:loc>
+      <image:title>CRM Personalizado para Ventas - Lima Perú</image:title>
+      <image:caption>Software de gestión de clientes adaptado a tu embudo de ventas específico</image:caption>
+    </image:image>
+
+    <!-- Servicio 3: Migración Excel -->
+    <image:image>
+      <image:loc>https://devsprinters.site/assets/images/ecommerce-service.webp</image:loc>
+      <image:title>Migración de Excel a Sistema Web Profesional</image:title>
+      <image:caption>Convertimos tu Excel caótico en sistema web multi-usuario en 8 semanas</image:caption>
+    </image:image>
+
+    <!-- Servicio 4: Automatización -->
+    <image:image>
+      <image:loc>https://devsprinters.site/assets/images/dedicated_system_service.webp</image:loc>
+      <image:title>Automatización de Procesos Empresariales</image:title>
+      <image:caption>Workflows automatizados diseñados para tu proceso único</image:caption>
+    </image:image>
+
+    <!-- Open Graph Image -->
+    <image:image>
+      <image:loc>https://devsprinters.site/assets/images/og-image.webp</image:loc>
+      <image:title>DevSprinters - Deja de Adaptar tu Negocio al Software</image:title>
+      <image:caption>Sistemas web 100% personalizados. Sin plantillas. El código es tuyo.</image:caption>
+    </image:image>
+
+  </url>
+
+</urlset>

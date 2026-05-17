@@ -1,0 +1,784 @@
+/* ================================================= */
+/* HERO CONVERSION - Lead Capture Form & CTAs */
+/* Optimizado para máxima conversión con UX premium */
+/* ================================================= */
+
+/* Hero Lead Form Container */
+.hero-lead-form {
+  max-width: 720px;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: var(--radius-3xl);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 12px 48px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.hero-lead-form *,
+.hero-lead-form *::before,
+.hero-lead-form *::after {
+  box-sizing: border-box;
+}
+
+.hero-lead-form::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 100% 80% at 50% 0%,
+    rgba(237, 110, 19, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-lead-form > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Form Grid - Responsive */
+.hero-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* Form Fields */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Submit Button Field - Span 2 columns */
+.form-field-submit {
+  grid-column: 1 / -1;
+  margin-top: var(--space-2);
+}
+
+/* Hero Input Fields */
+.hero-input {
+  padding: clamp(0.875rem, 2vw, 1.125rem) clamp(1rem, 2.5vw, 1.5rem);
+  font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
+  font-weight: var(--weight-medium);
+  color: var(--primary-dark);
+  background: rgba(255, 255, 255, 0.98);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+  min-height: 48px; /* Touch target mínimo */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hero-input::placeholder {
+  color: rgba(29, 54, 69, 0.5);
+  font-weight: var(--weight-regular);
+}
+
+.hero-input:focus {
+  outline: none;
+  border-color: var(--secondary);
+  background: rgba(255, 255, 255, 1);
+  box-shadow:
+    0 0 0 3px rgba(237, 110, 19, 0.12),
+    0 4px 12px rgba(237, 110, 19, 0.08);
+  transform: translateY(-1px);
+}
+
+.hero-input.error {
+  border-color: #ef4444;
+  background: rgba(255, 255, 255, 1);
+}
+
+/* Select field styling */
+.hero-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231d3645' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.25rem center;
+  background-size: 16px;
+  padding-right: 3rem;
+  cursor: pointer;
+}
+
+.hero-select option[value=""] {
+  color: rgba(29, 54, 69, 0.5);
+}
+
+.hero-select:invalid {
+  color: rgba(29, 54, 69, 0.5);
+}
+
+.hero-select option {
+  color: var(--primary-dark);
+}
+
+/* Hero Submit Button - MÁXIMA PROMINENCIA */
+.hero-submit-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: clamp(1rem, 2.5vw, 1.375rem) clamp(1.5rem, 3vw, 2.5rem);
+  background: linear-gradient(135deg, var(--secondary) 0%, #ff9f4d 100%);
+  color: var(--text-inverse);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  font-weight: var(--weight-bold);
+  border: none;
+  border-radius: var(--radius-full);
+  box-shadow:
+    0 14px 48px rgba(237, 110, 19, 0.45),
+    0 0 0 2px rgba(255, 255, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  min-height: 56px; /* Touch target prominente */
+  text-transform: none;
+  letter-spacing: -0.01em;
+  box-sizing: border-box;
+}
+
+/* Brillo animado en hover */
+.hero-submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent);
+  transition: left 0.6s ease;
+}
+
+.hero-submit-btn:hover::before {
+  left: 100%;
+}
+
+.hero-submit-btn:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow:
+    0 18px 56px rgba(237, 110, 19, 0.55),
+    0 0 0 3px rgba(255, 255, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.hero-submit-btn:active {
+  transform: translateY(-1px) scale(1);
+}
+
+.hero-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Spinner loader para estado de envío */
+.btn-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: btn-spin 0.6s linear infinite;
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+.hero-submit-btn .btn-icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  transition: transform 0.3s ease;
+}
+
+.hero-submit-btn:hover .btn-icon {
+  transform: translateX(4px);
+}
+
+/* Trust Badge debajo del form */
+.hero-form-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: clamp(0.8125rem, 1.5vw, 0.875rem);
+  font-weight: var(--weight-medium);
+  color: rgba(255, 255, 255, 0.95);
+  text-align: center;
+  line-height: 1.5;
+  margin: 0;
+  padding-top: var(--space-1);
+}
+
+/* Error banner inline (reemplaza alert()) */
+.hero-form-error-banner {
+  background: rgba(255, 69, 58, 0.15);
+  border: 1px solid rgba(255, 69, 58, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.hero-form-error-banner p {
+  color: #ff6b6b;
+  font-size: 0.875rem;
+  margin: 0;
+  text-align: center;
+}
+
+.hero-form-trust .trust-icon {
+  width: 16px;
+  height: 16px;
+  stroke: #10b981;
+  flex-shrink: 0;
+}
+
+/* Secondary CTA - WhatsApp Alternative */
+.hero-secondary-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.or-divider {
+  font-size: 0.8125rem;
+  font-weight: var(--weight-medium);
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  position: relative;
+  padding: 0 var(--space-4);
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%);
+}
+
+.or-divider::before {
+  right: 100%;
+}
+
+.or-divider::after {
+  left: 100%;
+}
+
+/* WhatsApp Quick Link */
+.whatsapp-quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.875rem 1.75rem;
+  background: linear-gradient(135deg,
+    rgba(37, 211, 102, 0.15) 0%,
+    rgba(37, 211, 102, 0.08) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(37, 211, 102, 0.3);
+  border-radius: var(--radius-full);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.15);
+}
+
+.whatsapp-quick-link:hover {
+  background: linear-gradient(135deg,
+    rgba(37, 211, 102, 0.22) 0%,
+    rgba(37, 211, 102, 0.12) 100%);
+  border-color: rgba(37, 211, 102, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.25);
+  color: rgba(255, 255, 255, 1);
+}
+
+.whatsapp-quick-link svg {
+  width: 20px;
+  height: 20px;
+  fill: #25d366;
+  flex-shrink: 0;
+}
+
+/* Form Errors */
+.form-error {
+  font-size: 0.75rem;
+  color: #fca5a5;
+  display: none;
+  margin-top: 6px;
+  padding-left: 1rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.01em;
+}
+
+.form-error:not(:empty) {
+  display: block;
+}
+
+/* ========== RESPONSIVE ========== */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .hero-lead-form {
+    margin-left: var(--space-4);
+    margin-right: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .hero-form-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .form-field-submit {
+    grid-column: 1;
+  }
+
+  .hero-input {
+    min-height: 52px; /* Touch target generoso en móvil */
+  }
+
+  .hero-submit-btn {
+    min-height: 60px; /* Botón muy prominente en móvil */
+  }
+
+  .whatsapp-quick-link {
+    padding: 1rem 2rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .hero-lead-form {
+    margin-left: 0;
+    margin-right: 0;
+    padding: var(--space-3);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-form-grid {
+    gap: var(--space-2);
+  }
+
+  .hero-input {
+    padding: 0.75rem 1rem;
+    font-size: 1rem; /* Evitar zoom en iOS */
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-submit-btn {
+    padding: 0.875rem 1.25rem;
+    font-size: 0.9375rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-form-trust {
+    font-size: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .or-divider {
+    font-size: 0.75rem;
+  }
+
+  .whatsapp-quick-link {
+    font-size: 0.875rem;
+    padding: 0.875rem 1.5rem;
+  }
+
+  .whatsapp-quick-link svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Extra Small - 375px and below */
+@media (max-width: 375px) {
+  .hero-lead-form {
+    padding: 0.625rem;
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-form-grid {
+    gap: 0.5rem;
+  }
+
+  .hero-input {
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem; /* Mantener 16px para evitar zoom en iOS */
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-submit-btn {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    gap: 0.375rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-submit-btn .btn-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hero-form-trust {
+    font-size: 0.6875rem;
+    gap: var(--space-1);
+  }
+
+  .hero-form-trust .trust-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .or-divider {
+    font-size: 0.6875rem;
+    padding: 0 var(--space-3);
+  }
+
+  .or-divider::before,
+  .or-divider::after {
+    width: 30px;
+  }
+
+  .whatsapp-quick-link {
+    font-size: 0.8125rem;
+    padding: 0.75rem 1.25rem;
+    gap: var(--space-1);
+  }
+
+  .whatsapp-quick-link svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Ultra Small - 350px and below */
+@media (max-width: 350px) {
+  .hero-lead-form {
+    padding: 0.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 1.25rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-form-grid {
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-input {
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem; /* Mantener 16px crítico para iOS */
+    min-height: 44px;
+    border-width: 1.5px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-input::placeholder {
+    font-size: 0.875rem;
+  }
+
+  .form-field-submit {
+    margin-top: 0.375rem;
+  }
+
+  .hero-submit-btn {
+    padding: 0.625rem 0.875rem;
+    font-size: 0.8125rem;
+    min-height: 48px;
+    gap: 0.25rem;
+    letter-spacing: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-submit-btn .btn-text {
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+
+  .hero-submit-btn .btn-icon {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2.5;
+  }
+
+  .hero-form-trust {
+    font-size: 0.5625rem;
+    gap: 0.25rem;
+    padding-top: 0.375rem;
+    line-height: 1.3;
+  }
+
+  .hero-form-trust .trust-icon {
+    width: 11px;
+    height: 11px;
+  }
+
+  .hero-secondary-cta {
+    gap: 0.625rem;
+    margin-top: 0.875rem;
+  }
+
+  .or-divider {
+    font-size: 0.5625rem;
+    padding: 0 0.625rem;
+    letter-spacing: 0.04em;
+  }
+
+  .or-divider::before,
+  .or-divider::after {
+    width: 20px;
+  }
+
+  .whatsapp-quick-link {
+    font-size: 0.6875rem;
+    padding: 0.5rem 0.875rem;
+    gap: 0.25rem;
+    line-height: 1.3;
+  }
+
+  .whatsapp-quick-link svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .whatsapp-quick-link span {
+    font-size: 0.6875rem;
+  }
+
+  .form-error {
+    font-size: 0.625rem;
+  }
+}
+
+/* Hide reCAPTCHA v3 floating badge (Google allows this with attribution text) */
+.grecaptcha-badge {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* reCAPTCHA attribution text below form */
+.hero-form-recaptcha-notice {
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.3);
+  text-align: center;
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+.hero-form-recaptcha-notice a {
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+.hero-form-recaptcha-notice a:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-submit-btn::before,
+  .hero-submit-btn .btn-icon,
+  .whatsapp-quick-link {
+    transition: none !important;
+  }
+
+  .hero-submit-btn:hover::before {
+    display: none;
+  }
+
+  .hero-submit-btn:hover .btn-icon {
+    transform: none;
+  }
+}
+
+/* ============================================
+   FORM 2 PASOS - Calificación de leads
+   ============================================ */
+.hero-form-step[hidden] {
+  display: none;
+}
+
+.hero-form-step-2 {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: heroFormStep2Fade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes heroFormStep2Fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-form-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  background: rgba(237, 110, 19, 0.18);
+  border: 1px solid rgba(237, 110, 19, 0.35);
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffe9d4;
+  align-self: flex-start;
+}
+
+.hero-qualify-question {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hero-qualify-question legend {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.hero-qualify-question.error legend {
+  color: #ffb4b4;
+}
+
+.hero-qualify-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.7rem 0.95rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.93rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.92);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-qualify-option:hover {
+  border-color: rgba(237, 110, 19, 0.55);
+  background: rgba(237, 110, 19, 0.08);
+}
+
+.hero-qualify-option input[type="radio"] {
+  margin: 0.15em 0 0 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--secondary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.hero-qualify-option:has(input[type="radio"]:checked) {
+  border-color: var(--secondary);
+  background: rgba(237, 110, 19, 0.15);
+}
+
+.hero-qualify-option:has(input[type="radio"]:checked) span {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.hero-qualify-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.hero-qualify-back {
+  background: transparent;
+  border: 0;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-qualify-back:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hero-qualify-actions .hero-submit-btn {
+  flex: 1;
+  max-width: 360px;
+}
+
+@media (max-width: 480px) {
+  .hero-qualify-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .hero-qualify-actions .hero-submit-btn {
+    max-width: none;
+    width: 100%;
+  }
+  .hero-qualify-back {
+    text-align: center;
+  }
+}

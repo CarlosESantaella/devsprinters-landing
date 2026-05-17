@@ -1,0 +1,242 @@
+/* ================================================= */
+/* ANIMATIONS - Keyframes y Clases de Animación */
+/* ================================================= */
+
+/* Fade In Up */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade In */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scale In */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Slide In Right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide In Left */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Pulse */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+/* Bounce */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Spinner */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========== ANIMATION CLASSES ========== */
+
+.fade-in-up {
+  animation: fadeInUp 0.8s var(--ease-out) both;
+}
+
+.fade-in {
+  animation: fadeIn 0.6s var(--ease-out) both;
+}
+
+.scale-in {
+  animation: scaleIn 0.5s var(--ease-out) both;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.6s var(--ease-out) both;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.6s var(--ease-out) both;
+}
+
+.pulse {
+  animation: pulse 2s var(--ease-in-out) infinite;
+}
+
+.bounce {
+  animation: bounce 2s var(--ease-in-out) infinite;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ========== ANIMATION DELAYS ========== */
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+.delay-600 {
+  animation-delay: 600ms;
+}
+
+.delay-700 {
+  animation-delay: 700ms;
+}
+
+.delay-800 {
+  animation-delay: 800ms;
+}
+
+/* ========== TRANSITION UTILITIES ========== */
+
+.transition-fast {
+  transition:
+    transform var(--transition-fast),
+    opacity var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.transition-base {
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base),
+    background-color var(--transition-base),
+    color var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.transition-slow {
+  transition:
+    transform var(--transition-slow),
+    opacity var(--transition-slow),
+    background-color var(--transition-slow),
+    color var(--transition-slow),
+    box-shadow var(--transition-slow),
+    border-color var(--transition-slow);
+}
+
+/* ========== PAUSE ALL ANIMATIONS DURING SCROLL ==========
+   Mientras el body tiene .is-scrolling (~180ms debounce desde el último
+   scroll event), pausamos TODAS las animaciones para liberar CPU/GPU.
+   El glassmorphism queda intacto — el blur ya tiene radio reducido para
+   que su costo sea sostenible incluso durante scroll. */
+
+body.is-scrolling *,
+body.is-scrolling *::before,
+body.is-scrolling *::after {
+  animation-play-state: paused !important;
+}
+
+/* Excepciones: spinners y elementos de UI que SÍ deben seguir animando
+   (botón submit en loading state). */
+body.is-scrolling .btn-spinner,
+body.is-scrolling .spin,
+body.is-scrolling .form-submit-loading * {
+  animation-play-state: running !important;
+}
+
+/* ========== PAUSE ANIMATIONS WHEN SECTION OFFSCREEN ==========
+   El JS añade .anim-paused a las secciones decorativas cuando salen del
+   viewport. Ahorra CPU/GPU sin sacrificar nada visualmente (no se ven). */
+.anim-paused,
+.anim-paused *,
+.anim-paused *::before,
+.anim-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* ========== HOVER EFFECTS ========== */
+
+.hover-lift {
+  transition: transform var(--transition-base);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+}
+
+.hover-grow {
+  transition: transform var(--transition-base);
+}
+
+.hover-grow:hover {
+  transform: scale(1.05);
+}
+

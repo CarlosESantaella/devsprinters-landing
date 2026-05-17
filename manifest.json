@@ -1,0 +1,31 @@
+{
+  "name": "DevSprinters - Desarrollo Web Profesional",
+  "short_name": "DevSprinters",
+  "description": "Agencia #1 de desarrollo web en Lima, Perú. Creamos páginas web, tiendas online y software empresarial.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1d3645",
+  "theme_color": "#1d3645",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/favicons/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/favicons/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "lang": "es-PE",
+  "dir": "ltr"
+}
